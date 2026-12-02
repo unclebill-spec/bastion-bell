@@ -564,6 +564,217 @@
  text-shadow: 0 1px 0 rgba(120, 53, 15, 0.65);
  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(120, 53, 15, 0.45);
  }
+
+ /* Update 8 stage 2: align menus into even rows and grids. Same controls and copy. */
+ #start-screen .menu-card,
+ #options-screen .menu-card,
+ #pause-screen .menu-card,
+ #gameover-screen .menu-card,
+ #gift-screen .menu-card {
+ max-height: calc(100vh - 36px);
+ overflow-x: hidden;
+ overflow-y: auto;
+ }
+ .player-select-row {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 8px;
+ width: 100%;
+ margin: 0 0 12px;
+ align-items: stretch;
+ justify-content: stretch;
+ }
+ .player-select-row .player-select-label {
+ grid-column: 1 / -1;
+ margin: 0;
+ text-align: center;
+ }
+ .player-select-row .p-count-btn,
+ .player-select-row .bind-player-btn {
+ width: 100%;
+ min-height: 40px;
+ height: 40px;
+ margin: 0;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .seed-row {
+ display: grid;
+ grid-template-columns: 148px minmax(0, 1fr) 168px;
+ gap: 10px;
+ align-items: center;
+ width: 100%;
+ margin: 0 0 12px;
+ }
+ .seed-row label {
+ display: flex;
+ align-items: center;
+ justify-content: flex-end;
+ height: 40px;
+ margin: 0;
+ }
+ #seed-input,
+ #randomize-map-btn { width: 100%; height: 40px; margin: 0; }
+ .theme-row {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 8px;
+ width: 100%;
+ margin: 0 0 8px;
+ align-items: stretch;
+ }
+ .theme-row .player-select-label { grid-column: 1 / -1; margin: 0; text-align: center; }
+ .theme-tab {
+ width: 100%;
+ height: 40px;
+ min-height: 40px;
+ margin: 0;
+ padding: 4px 6px;
+ border-radius: 8px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ white-space: nowrap;
+ }
+ #theme-chip { display: block; width: max-content; max-width: 100%; margin: 4px auto 12px; }
+ .btn-row {
+ display: grid;
+ grid-auto-flow: column;
+ grid-auto-columns: minmax(0, 1fr);
+ gap: 10px;
+ width: 100%;
+ align-items: stretch;
+ margin: 0;
+ }
+ .btn-row .btn {
+ width: 100%;
+ min-height: 44px;
+ height: 44px;
+ margin: 0;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ }
+ #pad-status-bar { display: block; width: 100%; box-sizing: border-box; text-align: center; margin-top: 12px; }
+ #start-screen .controls-strip,
+ #pause-screen .controls-strip,
+ #gift-screen .controls-strip { text-align: center; margin-top: 12px; }
+ .opt-list { gap: 10px; margin: 0; }
+ .opt-row {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 248px;
+ align-items: center;
+ column-gap: 12px;
+ min-height: 48px;
+ }
+ .opt-row > label { min-width: 0; }
+ .opt-ctrl {
+ width: 100%;
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 84px;
+ column-gap: 8px;
+ align-items: center;
+ }
+ .opt-ctrl input[type="range"] { width: 100%; margin: 0; }
+ .opt-val { width: 84px; min-width: 84px; text-align: right; }
+ .opt-ctrl > .opt-select,
+ .opt-ctrl > .btn,
+ .opt-row > .btn {
+ grid-column: 1 / -1;
+ width: 100%;
+ min-height: 36px;
+ margin: 0;
+ }
+ .opt-row > .btn { grid-column: auto; justify-self: stretch; }
+ .bind-grid { grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+ .bind-row {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 78px;
+ align-items: center;
+ gap: 8px;
+ min-height: 40px;
+ height: 40px;
+ margin: 0;
+ }
+ .bind-btn { width: 78px; min-width: 78px; height: 28px; margin: 0; }
+ .info-grid { align-items: stretch; }
+ .info-grid .info-box { height: 100%; }
+ .shop-top {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ align-items: center;
+ gap: 10px;
+ }
+ .shop-top > div:first-child { min-width: 0; }
+ .shop-top h2 { margin: 0; line-height: 1.15; }
+ .shop-wallet { justify-self: end; white-space: nowrap; }
+ .shop-tabs {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 8px;
+ margin-bottom: 10px;
+ }
+ .shop-tab {
+ width: 100%;
+ height: 48px;
+ min-height: 48px;
+ margin: 0;
+ padding: 4px 6px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ line-height: 1.15;
+ white-space: normal;
+ }
+ .shop-body { align-items: stretch; gap: 10px; }
+ .shop-item {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 104px;
+ align-items: center;
+ gap: 10px;
+ min-height: 74px;
+ margin: 0;
+ }
+ .shop-item-main,
+ .shop-item-info { min-width: 0; }
+ .shop-item-info strong,
+ .shop-item-info span { overflow-wrap: anywhere; }
+ .shop-buy-btn {
+ width: 104px;
+ min-width: 104px;
+ min-height: 36px;
+ margin: 0;
+ text-align: center;
+ }
+ .shop-foot {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ align-items: stretch;
+ }
+ .shop-foot .btn {
+ width: 100%;
+ min-height: 44px;
+ height: auto;
+ margin: 0;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ white-space: normal;
+ line-height: 1.15;
+ }
+ .vp-shop .shop-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .vp-shop .shop-tab { height: 40px; min-height: 40px; font-size: 11px; }
+ .vp-shop .shop-body { grid-template-columns: 1fr; }
+ .vp-shop .shop-item { grid-template-columns: minmax(0, 1fr) 84px; min-height: 64px; }
+ .vp-shop .shop-buy-btn { width: 84px; min-width: 84px; font-size: 11px; padding: 6px 4px; }
+ .vp-shop .shop-gun-icon { width: 48px; height: 32px; }
+ .vp-shop .shop-top h2 { font-size: 14px; }
 </style>
 </head>
 <body class="bb-polish">
@@ -660,7 +871,7 @@
 
 <!-- Options Menu -->
 <div id="options-screen" class="overlay">
- <div class="menu-card bb-menu-panel" style="max-width: 600px;">
+ <div class="menu-card bb-menu-panel">
  <h1 style="font-size:28px;">OPTIONS</h1>
  <div class="subtitle">Difficulty, Audio, Display &amp; Keybindings</div>
  <div class="opt-scroll">
@@ -3412,11 +3623,22 @@
  }
  function chooseTheme(id) {
  if (id === 'random') {
+ if (!hasStartedRun) {
  selectedThemeChoice = 'random';
  paintThemePicker();
  return themeInfo();
  }
- return setTheme(id);
+ const rolled = rollThemeId();
+ const same = rolled === themeId() && selectedThemeChoice === rolled;
+ setTheme(rolled);
+ if (!same) freshRestartFromMenu();
+ return themeInfo();
+ }
+ const next = themeKey(id);
+ const same = next === themeId() && selectedThemeChoice === next;
+ const info = setTheme(id);
+ if (!same && hasStartedRun) freshRestartFromMenu();
+ return info;
  }
  function setTheme(id) {
  activeTheme = themeKey(id);
@@ -6552,9 +6774,19 @@
  addPart(g, 0, -0.02, -0.26, 0.018, 0.04, 0.08, dark);
  addPart(g, 0, -0.08, 0.08, 0.04, 0.05, 0.05, grip);
  } else if (def.category === 'arbalest') {
- addPart(g, 0, 0.08, -0.1, 0.04, 0.28, 0.5, metal);
- addPart(g, 0, -0.06, -0.1, 0.04, 0.28, 0.5, metal);
- addPart(g, 0, 0.02, -0.28, 0.03, 0.03, 0.36, dark);
+ const markArb = (mesh, role) => { mesh.userData.arbalestPart = role; return mesh; };
+ const stringMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+ markArb(addPart(g, 0, -0.02, 0.02, 0.075, 0.07, 0.48, grip), 'stock');
+ markArb(addPart(g, 0, -0.01, 0.28, 0.10, 0.13, 0.14, grip), 'butt');
+ markArb(addPart(g, 0, 0.045, -0.04, 0.03, 0.016, 0.38, dark), 'rail');
+ const leftLimb = markArb(addPart(g, -0.22, 0.06, -0.30, 0.30, 0.042, 0.05, metal), 'limb');
+ leftLimb.rotation.z = 0.42;
+ const rightLimb = markArb(addPart(g, 0.22, 0.06, -0.30, 0.30, 0.042, 0.05, metal), 'limb');
+ rightLimb.rotation.z = -0.42;
+ markArb(addPart(g, 0, 0.11, -0.22, 0.62, 0.014, 0.014, stringMat), 'string');
+ markArb(addPart(g, 0, 0.02, -0.46, 0.04, 0.11, 0.03, metal), 'stirrup');
+ markArb(addPart(g, 0, -0.04, -0.42, 0.16, 0.028, 0.028, metal), 'stirrup');
+ markArb(addPart(g, 0, -0.08, 0.06, 0.032, 0.07, 0.04, dark), 'trigger');
  } else if (def.category === 'carbine') {
  addPart(g, 0, 0.02, -0.2, 0.06, 0.07, 0.62, metal);
  addPart(g, 0, 0.1, -0.12, 0.08, 0.08, 0.12, grip);
@@ -7622,6 +7854,7 @@
  };
  let playerPaused = false;
  let playerPausedBy = -1;
+ let pauseUsesMainMenu = false;
  let ignoreUnlockMenu = false;
  const padPausePrev = [false, false, false, false];
  const PAUSE_KEYS = ['KeyP', 'KeyF', 'KeyC', 'KeyX'];
@@ -8164,13 +8397,26 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  return focusables[Math.min(Math.max(0, menuPadFocusIdx), focusables.length - 1)];
  }
  function moveMenuFocus(dir) {
+ let session = null;
+ if (!state.shopOpen) {
+ let bestSerial = -1;
+ for (let i = 0; i < 4; i++) {
+ const s = splitShops[i];
+ if (!s || !s.open || !s.root) continue;
+ const serial = s.navSerial || 0;
+ if (serial > bestSerial) { bestSerial = serial; session = s; }
+ }
+ }
+ if (!session) {
  const root = activeMenuRoot();
  for (let i = 0; i < 4; i++) {
- const session = splitShops[i];
- if (!session || !session.open || session.root !== root) continue;
+ const s = splitShops[i];
+ if (s && s.open && s.root === root) { session = s; break; }
+ }
+ }
+ if (session) {
  const list = shopFocusables(session);
- const active = document.activeElement;
- const cur = (active && list.indexOf(active) >= 0) ? active : ((session.focusEl && list.indexOf(session.focusEl) >= 0) ? session.focusEl : list[0]);
+ const cur = (session.focusEl && list.indexOf(session.focusEl) >= 0) ? session.focusEl : list[0];
  if (!cur) return null;
  const next = spatialNeighbor(list, cur, dir) || cur;
  focusShopControl(session, next);
@@ -8206,7 +8452,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (btn(13) || ax[1] > 0.55) dDown = true;
  if (btn(14) || ax[0] < -0.55) dLeft = true;
  if (btn(15) || ax[0] > 0.55) dRight = true;
- if (btn(0) || (btn(9) && !pauseOverlayOpen())) confirm = true;
+ if (btn(0) || (btn(9) && !pauseOverlayOpen() && !playerPaused)) confirm = true;
  if (btn(1) || btn(8)) back = true;
  if (btn(4)) lb = true;
  if (btn(5)) rb = true;
@@ -8343,6 +8589,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  function endPlayerPause() {
  playerPaused = false;
  playerPausedBy = -1;
+ pauseUsesMainMenu = false;
  const el = pauseScreenEl();
  if (el) el.style.display = 'none';
  }
@@ -8381,14 +8628,42 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (p && p.catch) p.catch(function () {});
  } catch (err) {}
  }
- function togglePause(index) {
+ function hideMainPauseMenu() {
+ const start = document.getElementById('start-screen');
+ const opt = document.getElementById('options-screen');
+ if (start) start.style.display = 'none';
+ if (opt) opt.style.display = 'none';
+ clearMenuFocusChrome();
+ }
+ function showMainPauseMenu() {
+ const start = document.getElementById('start-screen');
+ const opt = document.getElementById('options-screen');
+ const pause = pauseScreenEl();
+ if (pause) pause.style.display = 'none';
+ if (opt) opt.style.display = 'none';
+ if (start) start.style.display = 'flex';
+ const play = document.getElementById('play-btn');
+ if (play) play.textContent = 'Resume Defense';
+ refreshSaveMenuUI();
+ menuPadOverlayKey = '';
+ menuPadFocusEl = null;
+ menuPadFocusIdx = 0;
+ latchMenuConfirmEdges();
+ if (play) {
+ menuPadFocusEl = play;
+ menuPadFocusIdx = 0;
+ paintMenuFocus(play);
+ }
+ }
+ function toggleControllerPause(index) {
  if (state.gameOver) return { paused: !!playerPaused, by: playerPausedBy, ok: false, reason: 'over' };
  if (playerPaused) {
  const by = playerPausedBy;
- playerPaused = false;
- playerPausedBy = -1;
- hidePauseOverlay();
+ const main = pauseUsesMainMenu;
+ endPlayerPause();
+ if (main) hideMainPauseMenu();
  mouseDown = false;
+ state.running = true;
  relockPointer();
  return { paused: false, by: by, ok: true, reason: '' };
  }
@@ -8396,6 +8671,31 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const who = (typeof index === 'number') ? (index | 0) : 0;
  playerPaused = true;
  playerPausedBy = who;
+ pauseUsesMainMenu = true;
+ mouseDown = false;
+ setScoped(false);
+ hidePauseOverlay();
+ showMainPauseMenu();
+ releasePointerForPause();
+ return { paused: true, by: who, ok: true, reason: '' };
+ }
+ function togglePause(index) {
+ if (state.gameOver) return { paused: !!playerPaused, by: playerPausedBy, ok: false, reason: 'over' };
+ if (playerPaused) {
+ const by = playerPausedBy;
+ const main = pauseUsesMainMenu;
+ endPlayerPause();
+ if (main) hideMainPauseMenu();
+ mouseDown = false;
+ if (main) state.running = true;
+ relockPointer();
+ return { paused: false, by: by, ok: true, reason: '' };
+ }
+ if (pauseBlockedByMenu() || !state.running) return { paused: false, by: playerPausedBy, ok: false, reason: 'menu' };
+ const who = (typeof index === 'number') ? (index | 0) : 0;
+ playerPaused = true;
+ playerPausedBy = who;
+ pauseUsesMainMenu = false;
  mouseDown = false;
  setScoped(false);
  showPauseOverlay(who);
@@ -8417,7 +8717,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (i >= count) { padPausePrev[i] = false; continue; }
  const pad = assignedPausePad(i);
  const pressed = !!(pad && readPadInputs(pad).pause);
- if (pressed && !padPausePrev[i] && !block && !state.gameOver && (playerPaused || state.running)) togglePause(i);
+ if (pressed && !padPausePrev[i] && !state.gameOver && (playerPaused || (state.running && !block))) toggleControllerPause(i);
  padPausePrev[i] = pressed;
  }
  p1PadState.prevPause = !!padPausePrev[0];
@@ -8443,6 +8743,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const pauseStart = document.getElementById('start-screen');
  const startOpen = pauseStart && window.getComputedStyle(pauseStart).display !== 'none';
  if (!startOpen) { togglePause(playerPausedBy); return; }
+ if (pauseUsesMainMenu) { toggleControllerPause(playerPausedBy); return; }
  }
  const startEl = document.getElementById('start-screen');
  if (hasStartedRun && !state.gameOver && startEl && window.getComputedStyle(startEl).display !== 'none') {
@@ -8550,7 +8851,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  updateHUD();
  }
 
- // Start toggles the pause overlay from pollPlayerPause. Menus own A / B / Start / D-pad.
+ // Start opens the main menu from pollPlayerPause. Menus own A / B / D-pad. Start resumes a controller pause.
  p1PadState.prevPause = inp.pause;
 
  if (isViewportShopOpen(0)) {
@@ -11048,38 +11349,48 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  }
 
  let blackMonsterCounter = 0;
+ var bossWarmReady = false;
+ var bossWarmTypes = [];
 
+ function dressMat(key, make) {
+ let mat = matCache.get(key);
+ if (mat) return mat;
+ mat = make();
+ mat.userData.shared = true;
+ matCache.set(key, mat);
+ return mat;
+ }
+ function dressBox(parent, s, x, y, z, sx, sy, sz, mat) {
+ const part = new THREE.Mesh(sharedBox(sx * s, sy * s, sz * s), mat);
+ part.position.set(x * s, y * s, z * s);
+ parent.add(part);
+ return part;
+ }
  function dressSanta(mesh, s) {
  if (!mesh) return;
  s = s || 1;
- const white = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
- const sackMat = new THREE.MeshLambertMaterial({ color: 0x7f1d1d });
- const beard = new THREE.Mesh(new THREE.BoxGeometry(0.46 * s, 0.42 * s, 0.2 * s), white);
- beard.position.set(0, 1.58 * s, 0.3 * s);
- const sack = new THREE.Mesh(new THREE.BoxGeometry(0.62 * s, 0.7 * s, 0.5 * s), sackMat);
- sack.position.set(0.62 * s, 0.85 * s, -0.32 * s);
- mesh.add(beard, sack);
+ const white = sharedMat('limb', 0xf8fafc);
+ const sackMat = sharedMat('limb', 0x7f1d1d);
+ dressBox(mesh, s, 0, 1.58, 0.3, 0.46, 0.42, 0.2, white);
+ dressBox(mesh, s, 0.62, 0.85, -0.32, 0.62, 0.7, 0.5, sackMat);
  }
  function dressKrampus(mesh, s) {
  if (!mesh) return;
  s = s || 1;
  const hats = mesh.userData.hatParts || [];
  for (let i = 0; i < hats.length; i++) if (hats[i]) hats[i].visible = false;
- const hornMat = new THREE.MeshLambertMaterial({ color: 0x1c1917 });
- const hornL = new THREE.Mesh(new THREE.BoxGeometry(0.14 * s, 0.62 * s, 0.14 * s), hornMat);
- hornL.position.set(-0.2 * s, 2.4 * s, 0.02 * s);
+ const hornMat = sharedMat('limb', 0x1c1917);
+ const hornL = dressBox(mesh, s, -0.2, 2.4, 0.02, 0.14, 0.62, 0.14, hornMat);
  hornL.rotation.z = 0.5;
- const hornR = new THREE.Mesh(new THREE.BoxGeometry(0.14 * s, 0.62 * s, 0.14 * s), hornMat);
- hornR.position.set(0.2 * s, 2.4 * s, 0.02 * s);
+ const hornR = dressBox(mesh, s, 0.2, 2.4, 0.02, 0.14, 0.62, 0.14, hornMat);
  hornR.rotation.z = -0.5;
- const chain = new THREE.Mesh(new THREE.BoxGeometry(0.95 * s, 0.1 * s, 0.1 * s), new THREE.MeshStandardMaterial({ color: 0x78716c, metalness: 0.65, roughness: 0.32 }));
- chain.position.set(0, 1.15 * s, 0.34 * s);
- const birch = new THREE.Mesh(new THREE.BoxGeometry(0.08 * s, 0.95 * s, 0.08 * s), new THREE.MeshLambertMaterial({ color: 0xf5f5f4 }));
- birch.position.set(-0.72 * s, 1.25 * s, 0.16 * s);
+ const chainMat = dressMat('dress:krampus-chain', function () {
+ return new THREE.MeshStandardMaterial({ color: 0x78716c, metalness: 0.65, roughness: 0.32 });
+ });
+ const chain = dressBox(mesh, s, 0, 1.15, 0.34, 0.95, 0.1, 0.1, chainMat);
+ const birch = dressBox(mesh, s, -0.72, 1.25, 0.16, 0.08, 0.95, 0.08, sharedMat('limb', 0xf5f5f4));
  birch.rotation.z = 0.45;
- const sack = new THREE.Mesh(new THREE.BoxGeometry(0.55 * s, 0.6 * s, 0.46 * s), new THREE.MeshLambertMaterial({ color: 0x44403c }));
- sack.position.set(0.55 * s, 0.82 * s, -0.28 * s);
- mesh.add(hornL, hornR, chain, birch, sack);
+ dressBox(mesh, s, 0.55, 0.82, -0.28, 0.55, 0.6, 0.46, sharedMat('limb', 0x44403c));
  }
  function hideHats(mesh) {
  const hats = mesh.userData.hatParts || [];
@@ -11130,53 +11441,88 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (!mesh) return;
  s = s || 1;
  tintHat(mesh, 0x166534);
- const beard = new THREE.Mesh(new THREE.BoxGeometry(0.42 * s, 0.36 * s, 0.16 * s), new THREE.MeshLambertMaterial({ color: 0xf97316 }));
- beard.position.set(0, 1.55 * s, 0.28 * s);
- const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.28 * s, 0.2 * s, 0.08 * s), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
- buckle.position.set(0, 1.05 * s, 0.3 * s);
- mesh.add(beard, buckle);
+ dressBox(mesh, s, 0, 1.55, 0.28, 0.42, 0.36, 0.16, sharedMat('limb', 0xf97316));
+ dressBox(mesh, s, 0, 1.05, 0.3, 0.28, 0.2, 0.08, sharedMat('basic', 0xfacc15));
  }
  function dressHorseman(mesh, s) {
  if (!mesh) return;
  s = s || 1;
  mesh.traverse(obj => { if (obj.userData && obj.userData.isHead) obj.visible = false; });
- const cloak = new THREE.Mesh(new THREE.BoxGeometry(0.9 * s, 1.15 * s, 0.2 * s), new THREE.MeshLambertMaterial({ color: 0x1c1917 }));
- cloak.position.set(0, 1.2 * s, -0.22 * s);
- const pumpkin = new THREE.Mesh(new THREE.BoxGeometry(0.46 * s, 0.42 * s, 0.46 * s), new THREE.MeshLambertMaterial({ color: 0xf97316 }));
- pumpkin.position.set(0.72 * s, 1.35 * s, 0.32 * s);
- const face = new THREE.Mesh(new THREE.BoxGeometry(0.12 * s, 0.1 * s, 0.06 * s), new THREE.MeshBasicMaterial({ color: 0x111827 }));
- face.position.set(0.72 * s, 1.38 * s, 0.54 * s);
- const stem = new THREE.Mesh(new THREE.BoxGeometry(0.1 * s, 0.16 * s, 0.1 * s), new THREE.MeshLambertMaterial({ color: 0x166534 }));
- stem.position.set(0.72 * s, 1.62 * s, 0.32 * s);
- mesh.add(cloak, pumpkin, face, stem);
+ dressBox(mesh, s, 0, 1.2, -0.22, 0.9, 1.15, 0.2, sharedMat('limb', 0x1c1917));
+ dressBox(mesh, s, 0.72, 1.35, 0.32, 0.46, 0.42, 0.46, sharedMat('limb', 0xf97316));
+ dressBox(mesh, s, 0.72, 1.38, 0.54, 0.12, 0.1, 0.06, sharedMat('basic', 0x111827));
+ dressBox(mesh, s, 0.72, 1.62, 0.32, 0.1, 0.16, 0.1, sharedMat('limb', 0x166534));
  }
  function dressBunny(mesh, s) {
  if (!mesh) return;
  s = s || 1;
  hideHats(mesh);
- const earMat = new THREE.MeshLambertMaterial({ color: 0xfbcfe8 });
- const earL = new THREE.Mesh(new THREE.BoxGeometry(0.12 * s, 0.7 * s, 0.1 * s), earMat);
- earL.position.set(-0.14 * s, 2.45 * s, 0.02 * s);
- const earR = new THREE.Mesh(new THREE.BoxGeometry(0.12 * s, 0.7 * s, 0.1 * s), earMat);
- earR.position.set(0.14 * s, 2.45 * s, 0.02 * s);
- const tail = new THREE.Mesh(new THREE.BoxGeometry(0.22 * s, 0.22 * s, 0.22 * s), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
- tail.position.set(0, 0.85 * s, -0.32 * s);
- const nose = new THREE.Mesh(new THREE.BoxGeometry(0.1 * s, 0.08 * s, 0.08 * s), new THREE.MeshLambertMaterial({ color: 0xfb7185 }));
- nose.position.set(0, 1.82 * s, 0.32 * s);
- mesh.add(earL, earR, tail, nose);
+ const earMat = sharedMat('limb', 0xfbcfe8);
+ const earL = dressBox(mesh, s, -0.14, 2.45, 0.02, 0.12, 0.7, 0.1, earMat);
+ const earR = dressBox(mesh, s, 0.14, 2.45, 0.02, 0.12, 0.7, 0.1, earMat);
+ dressBox(mesh, s, 0, 0.85, -0.32, 0.22, 0.22, 0.22, sharedMat('limb', 0xf8fafc));
+ dressBox(mesh, s, 0, 1.82, 0.32, 0.1, 0.08, 0.08, sharedMat('limb', 0xfb7185));
  }
  function dressUncle(mesh, s) {
  if (!mesh) return;
  s = s || 1;
  tintHat(mesh, 0x1d4ed8);
- const band = new THREE.Mesh(new THREE.BoxGeometry(0.5 * s, 0.1 * s, 0.5 * s), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
- band.position.set(0, 2.2 * s, 0.04 * s);
- const beard = new THREE.Mesh(new THREE.BoxGeometry(0.4 * s, 0.42 * s, 0.16 * s), new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
- beard.position.set(0, 1.52 * s, 0.28 * s);
- const tie = new THREE.Mesh(new THREE.BoxGeometry(0.12 * s, 0.28 * s, 0.06 * s), new THREE.MeshLambertMaterial({ color: 0xdc2626 }));
- tie.position.set(0, 1.4 * s, 0.3 * s);
- mesh.add(band, beard, tie);
+ dressBox(mesh, s, 0, 2.2, 0.04, 0.5, 0.1, 0.5, sharedMat('limb', 0xf8fafc));
+ dressBox(mesh, s, 0, 1.52, 0.28, 0.4, 0.42, 0.16, sharedMat('limb', 0xf8fafc));
+ dressBox(mesh, s, 0, 1.4, 0.3, 0.12, 0.28, 0.06, sharedMat('limb', 0xdc2626));
  }
+ function dressBossMesh(mesh, typeKey, scale) {
+ if (typeKey === 'santa') dressSanta(mesh, scale);
+ else if (typeKey === 'krampus') dressKrampus(mesh, scale);
+ else if (typeKey === 'leprechaun') dressLeprechaun(mesh, scale);
+ else if (typeKey === 'horseman') dressHorseman(mesh, scale);
+ else if (typeKey === 'bunny') dressBunny(mesh, scale);
+ else if (typeKey === 'uncle') dressUncle(mesh, scale);
+ }
+ function buildBossVisual(typeKey) {
+ const src = MONSTER_TYPES[typeKey];
+ if (!src) return null;
+ const base = Object.assign({}, src);
+ const mesh = createMonsterMesh(base, false);
+ dressBossMesh(mesh, typeKey, base.scale);
+ attachToonOutline(mesh);
+ return mesh;
+ }
+ function prewarmBossAssets() {
+ if (bossWarmReady) return;
+ const types = ['golem', 'warden', 'matron', 'wraith', 'santa', 'krampus', 'leprechaun', 'horseman', 'bunny', 'uncle', 'gargoyle'];
+ const holder = new THREE.Group();
+ holder.name = 'boss-warm';
+ holder.position.set(0, 0, -24);
+ const built = [];
+ for (let i = 0; i < types.length; i++) {
+ const mesh = buildBossVisual(types[i]);
+ if (!mesh) continue;
+ mesh.traverse(function (obj) { obj.frustumCulled = false; });
+ mesh.position.set((built.length - 5) * 6, 0, 0);
+ holder.add(mesh);
+ built.push(types[i]);
+ }
+ const prevPos = camera.position.clone();
+ const prevQuat = camera.quaternion.clone();
+ scene.add(holder);
+ try {
+ camera.position.set(0, 14, 6);
+ camera.lookAt(0, 3, -24);
+ camera.updateMatrixWorld(true);
+ scene.updateMatrixWorld(true);
+ renderer.render(scene, camera);
+ bossWarmReady = true;
+ bossWarmTypes = built;
+ } catch (err) {
+ bossWarmReady = false;
+ }
+ camera.position.copy(prevPos);
+ camera.quaternion.copy(prevQuat);
+ camera.updateMatrixWorld(true);
+ scene.remove(holder);
+ }
+ prewarmBossAssets();
 
  function spawnMonster(typeKey, customPos = null, opts) {
  const src = MONSTER_TYPES[typeKey];
@@ -11273,12 +11619,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  }
 
  const mesh = createMonsterMesh(base, rollBigShield);
- if (typeKey === 'santa') dressSanta(mesh, base.scale);
- if (typeKey === 'krampus') dressKrampus(mesh, base.scale);
- if (typeKey === 'leprechaun') dressLeprechaun(mesh, base.scale);
- if (typeKey === 'horseman') dressHorseman(mesh, base.scale);
- if (typeKey === 'bunny') dressBunny(mesh, base.scale);
- if (typeKey === 'uncle') dressUncle(mesh, base.scale);
+ dressBossMesh(mesh, typeKey, base.scale);
  if (festMode) {
  tintHat(mesh, festHat);
  dressFest(mesh, festMode, base.scale);
@@ -16672,7 +17013,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  document.getElementById('gameover-screen').style.display = 'flex';
  }
 
- function resetGame() {
+ function resetGame(opts) {
  closeGift();
  endPlayerPause();
  closeAllViewportShops();
@@ -16725,10 +17066,40 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  player.yaw = 0; player.pitch = -0.04;
 
  initWeapons();
- if (hasStartedRun) startCourtyardRun(true);
+ if (hasStartedRun && !(opts && opts.keepMap)) startCourtyardRun(true);
  healPartyFull();
  captureLevelBoot();
  updateHUD();
+ }
+ var menuFreshLock = false;
+ function freshRestartFromMenu() {
+ if (!hasStartedRun || menuFreshLock) return levelStatus();
+ menuFreshLock = true;
+ try {
+ const players = Math.max(1, Math.min(4, numPlayers || 1));
+ const wasControllerPause = !!pauseUsesMainMenu;
+ const pausedBy = playerPausedBy;
+ const start = document.getElementById('start-screen');
+ const menuUp = !!(start && window.getComputedStyle(start).display !== 'none');
+ resetGame({ keepMap: true });
+ setupPlayers(players);
+ healPartyFull();
+ captureLevelBoot();
+ if (menuUp && !wasControllerPause) state.running = false;
+ if (wasControllerPause) {
+ playerPaused = true;
+ playerPausedBy = pausedBy >= 0 ? pausedBy : 0;
+ pauseUsesMainMenu = true;
+ state.running = true;
+ if (start) start.style.display = 'flex';
+ const play = document.getElementById('play-btn');
+ if (play) play.textContent = 'Resume Defense';
+ }
+ updateHUD();
+ return levelStatus();
+ } finally {
+ menuFreshLock = false;
+ }
  }
 
  // =========================================================================
@@ -18500,6 +18871,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  let currentShopTab = 'weapons';
  let shopperIndex = 0;
  const splitShops = [null, null, null, null];
+ let viewportNavSerial = 0;
 
  function nearWell(pos) {
  return !!pos && courtyard && Math.hypot(pos.x - courtyard.well.x, pos.z - courtyard.well.z) < 3.6 && pos.y > 3.5;
@@ -18721,6 +19093,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  delete b.dataset.vpShopFocus;
  });
  session.focusEl = el || null;
+ session.navSerial = ++viewportNavSerial;
  if (!el) return;
  el.dataset.vpShopFocus = '1';
  el.style.outline = '2px solid #38bdf8';
@@ -19104,6 +19477,38 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const festUrl = c.toDataURL('image/png');
  weaponIconCache.set(key, festUrl);
  return festUrl;
+ }
+ if (def.category === 'arbalest') {
+ ctx.fillStyle = '#111827';
+ ctx.fillRect(0, 0, 96, 64);
+ ctx.fillStyle = cssHexColor(def.color == null ? 0x44403c : def.color);
+ ctx.beginPath();
+ ctx.moveTo(6, 4);
+ ctx.lineTo(36, 28);
+ ctx.lineTo(32, 36);
+ ctx.lineTo(4, 20);
+ ctx.closePath();
+ ctx.fill();
+ ctx.beginPath();
+ ctx.moveTo(6, 60);
+ ctx.lineTo(36, 36);
+ ctx.lineTo(32, 28);
+ ctx.lineTo(4, 44);
+ ctx.closePath();
+ ctx.fill();
+ ctx.fillStyle = '#f8fafc';
+ ctx.fillRect(20, 14, 3, 36);
+ ctx.fillStyle = cssHexColor(def.accent == null ? 0xa8a29e : def.accent);
+ ctx.fillRect(36, 28, 40, 8);
+ ctx.fillStyle = '#78716c';
+ ctx.fillRect(74, 23, 14, 18);
+ ctx.fillStyle = '#e7e5e4';
+ ctx.fillRect(40, 30, 24, 2);
+ ctx.fillStyle = '#1c1917';
+ ctx.fillRect(58, 36, 6, 12);
+ const arbUrl = c.toDataURL('image/png');
+ weaponIconCache.set(key, arbUrl);
+ return arbUrl;
  }
  ctx.fillStyle = '#0b1220';
  ctx.fillRect(0, 0, 96, 64);
@@ -20366,7 +20771,10 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  btn.addEventListener('click', () => {
  document.querySelectorAll('.p-count-btn').forEach(b => b.classList.remove('active'));
  btn.classList.add('active');
- setupPlayers(parseInt(btn.dataset.players, 10));
+ const next = parseInt(btn.dataset.players, 10);
+ const prev = numPlayers;
+ setupPlayers(next);
+ if (hasStartedRun && next !== prev) freshRestartFromMenu();
  });
  });
 
@@ -20376,9 +20784,18 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  document.getElementById('randomize-map-btn').addEventListener('click', () => {
  writeSeedField(rollFreshMapSeed());
  const rolled = rollThemeId();
+ if (!hasStartedRun) {
  selectedThemeChoice = rolled;
  paintThemePicker();
- if (hasStartedRun) setTheme(rolled);
+ return;
+ }
+ setTheme(rolled);
+ const typed = normalizeSeed(readSeedField());
+ if (typed) {
+ commitCourtyard(generateLayout(typed, []), { force: true });
+ writeSeedField(typed);
+ }
+ freshRestartFromMenu();
  });
  document.querySelectorAll('#theme-picker .theme-tab').forEach(btn => {
  btn.addEventListener('click', () => chooseTheme(btn.dataset.theme || 'classic'));
@@ -20398,8 +20815,8 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (typed && typed !== liveCode) {
  commitCourtyard(generateLayout(typed, []), { force: true });
  writeSeedField(typed);
- }
- rememberLiveLevel();
+ freshRestartFromMenu();
+ } else rememberLiveLevel();
  }
  hasStartedRun = true;
  refreshSaveMenuUI();
@@ -21209,6 +21626,10 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  spread: d.spread || 0
  }));
  },
+ weaponIcon(id) {
+ const def = WEAPON_DEFS.find(d => d.id === id);
+ return def ? weaponIconDataURL(def) : '';
+ },
  castleInfo() {
  const xs = spikeGroup ? spikeGroup.children.map(c => Math.round(c.position.x * 100) / 100) : [];
  return {
@@ -21808,6 +22229,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (!livePaused) queueLiveFrame();
  },
  isPaused() { return !!playerPaused; },
+ bossWarm() { return { ready: !!bossWarmReady, types: bossWarmTypes.slice() }; },
  togglePause(index) { return togglePause(index); },
  pauseBinds() { return [0, 1, 2, 3].map(function (i) { return pauseCodeFor(i); }); },
  keybindsFor(index) {
