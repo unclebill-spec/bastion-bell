@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bastion Bell v30 — Ranged Shots, Frost Bolts, Ember Fireballs</title>
+<title>Bastion Bell</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141820'/%3E%3Cpath fill='%23f5c542' d='M16 4.5a1 1 0 0 1 1 1v1.1a6.2 6.2 0 0 1 5 6.1V17l1.7 2.6a.8.8 0 0 1-.7 1.2H9a.8.8 0 0 1-.7-1.2L10 17v-4.3a6.2 6.2 0 0 1 5-6.1V5.5a1 1 0 0 1 1-1z'/%3E%3Ccircle cx='16' cy='23.6' r='2.2' fill='%23f5c542'/%3E%3C/svg%3E">
 <style>
  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
  body { overflow: hidden; background: #0d1520; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #fff; }
@@ -441,7 +442,6 @@
  .p-count-btn {
  background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2);
  padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 900; cursor: pointer;
- transition: all 0.12s;
  }
  .p-count-btn:hover { background: rgba(255,255,255,0.16); }
  .p-count-btn.active { background: #38bdf8; color: #0f172a; border-color: #bae6fd; box-shadow: 0 0 14px rgba(56,189,248,0.45); }
@@ -514,7 +514,11 @@
  cursor: pointer; opacity: 1; transition: opacity 0.85s ease;
  }
  #splash-screen.fade-out { opacity: 0; pointer-events: none; }
- #splash-canvas { max-width: 92vw; height: auto; filter: drop-shadow(0 0 28px rgba(249, 115, 22, 0.35)); }
+ #splash-canvas {
+ width: min(460px, 92vw, calc(54vh * 460 / 310));
+ height: auto; max-height: 54vh; aspect-ratio: 460 / 310;
+ filter: drop-shadow(0 0 28px rgba(249, 115, 22, 0.35));
+ }
  #splash-title {
  margin-top: 12px; font-size: clamp(22px, 3.6vw, 38px); font-weight: 900;
  letter-spacing: 5px; text-transform: uppercase;
@@ -665,7 +669,67 @@
  #gift-screen .controls-strip,
  #cast-screen .controls-strip { text-align: center; margin-top: 12px; }
  #cast-screen { z-index: 28; display: none; }
+ #mode-screen {
+ z-index: 22;
+ background: rgba(8, 12, 22, 0.36);
+ backdrop-filter: none;
+ -webkit-backdrop-filter: none;
+ }
+ #mode-screen .menu-card { max-width: 420px; }
+ #mode-screen .mode-menu {
+ display: flex;
+ flex-direction: column;
+ align-items: stretch;
+ gap: 10px;
+ width: 100%;
+ margin-top: 6px;
+ }
+ #mode-screen .mode-menu .btn { width: 100%; min-height: 52px; }
+ #story-mode-btn,
+ #story-mode-btn:hover,
+ #story-mode-btn:focus,
+ #story-mode-btn:disabled {
+ opacity: 0.42;
+ cursor: not-allowed;
+ pointer-events: none;
+ transform: none;
+ filter: grayscale(0.35);
+ outline: none;
+ box-shadow: none;
+ }
+ .mode-coming {
+ display: block;
+ margin-top: 2px;
+ font-size: 11px;
+ font-weight: 800;
+ letter-spacing: 0.8px;
+ text-transform: uppercase;
+ color: #cbd5e1;
+ }
  #cast-screen .menu-card { max-width: 1120px; }
+ /* 3P and 4P only. 1P and 2P keep the card sizes above. */
+ #cast-screen.cast-tight { padding: 6px 10px; }
+ #cast-screen.cast-tight .menu-card {
+ max-height: calc(100vh - 8px);
+ padding: 6px 10px 4px;
+ overflow: hidden;
+ }
+ #cast-screen.cast-tight h1 { font-size: 20px !important; margin-bottom: 0; line-height: 1.15; }
+ #cast-screen.cast-tight .subtitle { font-size: 12px; margin-bottom: 4px; line-height: 1.2; }
+ #cast-screen.cast-tight .player-select-row { margin: 0 0 4px; gap: 4px; }
+ #cast-screen.cast-tight .player-select-label { font-size: 11px; line-height: 1.1; }
+ #cast-screen.cast-tight .player-select-row .p-count-btn { min-height: 28px; height: 28px; font-size: 12px; padding: 0 6px; }
+ #cast-screen.cast-tight .cast-rows { gap: 4px; margin: 2px 0 4px; }
+ #cast-screen.cast-tight .cast-row { gap: 4px; grid-template-columns: 36px minmax(0, 1fr); }
+ #cast-screen.cast-tight .cast-row-label { font-size: 12px; }
+ #cast-screen.cast-tight .cast-grid { gap: 4px; }
+ #cast-screen.cast-tight .cast-card { min-height: 0; gap: 1px; padding: 2px 2px 3px; }
+ #cast-screen.cast-tight .cast-portrait { height: 46px; }
+ #cast-screen.cast-tight .cast-name { font-size: 11px; line-height: 13px; min-height: 13px; }
+ #cast-screen.cast-tight .cast-bonus { font-size: 10px; line-height: 12px; min-height: 12px; }
+ #cast-screen.cast-tight .cast-build { font-size: 9px; line-height: 11px; min-height: 11px; }
+ #cast-screen.cast-tight .btn-row .btn { min-height: 32px; height: 32px; font-size: 13px; padding: 0 10px; }
+ #cast-screen.cast-tight .controls-strip { margin-top: 4px; font-size: 10px; line-height: 1.25; }
  .cast-rows { display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 8px 0 12px; }
  .cast-row {
  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: stretch; width: 100%;
@@ -682,7 +746,7 @@
  background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16);
  }
  .cast-card.selected { border-color: #38bdf8; box-shadow: 0 0 0 2px #38bdf8; background: rgba(56,189,248,0.14); }
- .cast-portrait { width: 100%; height: 112px; border-radius: 6px; background: #0f172a; display: block; }
+ .cast-portrait { width: 100%; height: 112px; border-radius: 6px; background: #0f172a; display: block; object-fit: contain; image-rendering: pixelated; image-rendering: crisp-edges; }
  .cast-name, .cast-bonus, .cast-build { width: 100%; text-align: center; white-space: nowrap; overflow: hidden; }
  .cast-name { font-size: 13px; font-weight: 900; line-height: 16px; min-height: 16px; }
  .cast-bonus { font-size: 11px; font-weight: 800; line-height: 14px; min-height: 28px; color: #fde047; }
@@ -811,14 +875,25 @@
  <div id="splash-hint">Click or press any key to continue</div>
 </div>
 
+<!-- Mode pick. The live castle shows through a light scrim. -->
+<div id="mode-screen" class="overlay" style="display:none">
+ <div class="menu-card bb-menu-panel">
+ <h1>BASTION BELL</h1>
+ <div class="mode-menu">
+ <button id="open-mode-btn" class="btn" type="button">Open Mode</button>
+ <button id="story-mode-btn" class="btn btn-sec" type="button" disabled aria-disabled="true" tabindex="-1">Story Mode<span class="mode-coming">Coming soon</span></button>
+ </div>
+ </div>
+</div>
+
 <div id="damage-vignette"></div>
 <div id="heal-vignette"></div>
 
 <!-- Main / Pause Menu -->
-<div id="start-screen" class="overlay">
+<div id="start-screen" class="overlay" style="display:none">
  <div class="menu-card bb-menu-panel">
  <h1>BASTION BELL</h1>
- <div class="subtitle">3D High-Count Voxel Castle Defense — Menu Controller Nav, P1–P4 Parity, Boss +50%, Snow -50% &amp; Anti-Fall Warp (v27)</div>
+ <div class="subtitle">3D Voxel Castle Defense</div>
  <div id="start-high-score" class="subtitle">High score: no high score yet</div>
  <div class="info-grid">
  <div class="info-box">
@@ -879,11 +954,11 @@
  <span class="key">RMB</span> Throw Grenade &nbsp;|&nbsp;
  <span class="key">[</span> Prev Throwable &nbsp;|&nbsp;
  <span class="key">G</span> / <span class="key">]</span> Next Throwable &nbsp;|&nbsp;
- <span class="key">D-pad ←/→</span> Throwable (Xbox / Ultimate; D-pad Right no longer cycles guns) &nbsp;|&nbsp;
+ <span class="key">D-pad ←/→</span> Throwable (Xbox / Ultimate) &nbsp;|&nbsp;
  <span class="key">V</span> / <span class="key">R3</span> Drop Mine &nbsp;|&nbsp;
  <span class="key">M</span> / <span class="key">Back</span> Equip Mine (fire drops)<br>
  Split keyboard: P2 <span class="key">Num4</span>/<span class="key">Num6</span>, P3 <span class="key">H</span>/<span class="key">J</span>, P4 <span class="key">K</span>/<span class="key">L</span>.
- Micro D-pad still turns; <span class="key">L2+Select</span> next throwable, <span class="key">L2+Start</span> previous.<br>
+ Micro D-pad turns; <span class="key">L2+Select</span> next throwable, <span class="key">L2+Start</span> previous.<br>
  <span class="key">1</span> / <span class="key">R</span> Reload &nbsp;|&nbsp;
  <span class="key">2</span> ADS / Scope Zoom &nbsp;|&nbsp;
  <span class="key">0</span> Deploy / Mount Dual .50 Cal &nbsp;|&nbsp;
@@ -899,10 +974,17 @@
  <div class="menu-card bb-menu-panel">
  <h1 style="font-size:28px;">CHOOSE YOUR DEFENDER</h1>
  <div class="subtitle">Each player picks one character. The bonus lasts for this run.</div>
+ <div class="player-select-row" id="cast-player-row">
+ <span class="player-select-label">Players</span>
+ <button class="p-count-btn active" data-players="1" type="button">1P</button>
+ <button class="p-count-btn" data-players="2" type="button">2P</button>
+ <button class="p-count-btn" data-players="3" type="button">3P</button>
+ <button class="p-count-btn" data-players="4" type="button">4P</button>
+ </div>
  <div id="cast-rows" class="cast-rows"></div>
  <div class="btn-row">
  <button id="cast-back-btn" class="btn btn-sec" type="button">Back</button>
- <button id="cast-start-btn" class="btn" type="button">Start Run</button>
+ <button id="cast-start-btn" class="btn" type="button">Continue</button>
  </div>
  <div class="controls-strip">Mouse: click a character. Keyboard: P1 ←/→, P2 Num4/Num6, P3 H/J, P4 K/L. Controller: D-pad and A. Each extra pad picks its own player. A new level or game type returns here.</div>
  </div>
@@ -8273,6 +8355,23 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const splash = document.getElementById('splash-screen');
  return !!(splash && splash.style.display !== 'none' && !splash.classList.contains('fade-out'));
  }
+ function showModeScreen() {
+ const start = document.getElementById('start-screen');
+ if (start) start.style.display = 'none';
+ const cast = document.getElementById('cast-screen');
+ if (cast) cast.style.display = 'none';
+ const mode = document.getElementById('mode-screen');
+ if (mode) mode.style.display = 'flex';
+ const hud = document.getElementById('hud');
+ if (hud) hud.style.display = 'none';
+ const split = document.getElementById('split-layer');
+ if (split) split.style.display = 'none';
+ const openBtn = document.getElementById('open-mode-btn');
+ menuPadOverlayKey = '';
+ menuPadFocusEl = openBtn || null;
+ menuPadFocusIdx = 0;
+ if (openBtn) paintMenuFocus(openBtn);
+ }
 
  function topMenuOverlay() {
  const vis = Array.from(document.querySelectorAll('.overlay')).filter(el => {
@@ -8728,6 +8827,8 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (optEl && window.getComputedStyle(optEl).display !== 'none') return true;
  const castEl = document.getElementById('cast-screen');
  if (castEl && window.getComputedStyle(castEl).display !== 'none') return true;
+ const modeEl = document.getElementById('mode-screen');
+ if (modeEl && window.getComputedStyle(modeEl).display !== 'none') return true;
  return false;
  }
  function endPlayerPause() {
@@ -8785,6 +8886,10 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const pause = pauseScreenEl();
  if (pause) pause.style.display = 'none';
  if (opt) opt.style.display = 'none';
+ const mode = document.getElementById('mode-screen');
+ if (mode) mode.style.display = 'none';
+ const cast = document.getElementById('cast-screen');
+ if (cast) cast.style.display = 'none';
  if (start) start.style.display = 'flex';
  const play = document.getElementById('play-btn');
  if (play) play.textContent = 'Resume Defense';
@@ -19147,7 +19252,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const splash = document.getElementById('splash-screen');
  const c = document.getElementById('splash-canvas');
  if (!splash || !c) return;
- if (headlessDriver) { splash.style.display = 'none'; return; }
+ if (headlessDriver) { splash.style.display = 'none'; showModeScreen(); return; }
  const ctx = c.getContext('2d');
  const W = c.width, H = c.height;
 
@@ -19176,6 +19281,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (splashDone) return;
  splashDone = true;
  splash.classList.add('fade-out');
+ showModeScreen();
  setTimeout(() => {
  splash.style.display = 'none';
  if (rafId) cancelAnimationFrame(rafId);
@@ -20350,6 +20456,8 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  let castHold = false;
  let castStarting = false;
  let castPortraitCache = {};
+const CAST_PORTRAIT_W = 192;
+const CAST_PORTRAIT_H = 256;
  let castPreviewScene = null;
  let castPreviewCam = null;
  let castPreviewRT = null;
@@ -20409,7 +20517,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const inch = total - ft * 12;
  return ft + ' ft ' + inch + ' in · ' + def.lb + ' lb';
  }
- function castPart(group, role, hex, x, y, z, w, h, d, basic) {
+ function castPart(group, role, hex, x, y, z, w, h, d, basic, part) {
  const mat = basic
  ? new THREE.MeshBasicMaterial({ color: hex })
  : new THREE.MeshLambertMaterial({ color: hex });
@@ -20418,6 +20526,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  mesh.castShadow = true;
  mesh.receiveShadow = true;
  mesh.userData.castRole = role;
+ mesh.userData.castPart = part || role;
  mesh.userData.castColor = hex;
  group.add(mesh);
  return mesh;
@@ -20425,60 +20534,117 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  function buildCastFigure(id) {
  const def = castById(id) || castById('killian');
  const g = new THREE.Group();
+ const brow = def.hair ? 0xc4922a : 0x3f2a1a;
  castPart(g, 'pants', def.pants, -0.16, 0.46, 0, 0.24, 0.84, 0.26);
  castPart(g, 'pants', def.pants, 0.16, 0.46, 0, 0.24, 0.84, 0.26);
  castPart(g, 'waist', CAST_WAIST, 0, 0.94, 0, 0.46, 0.12, 0.30);
  castPart(g, 'shirt', def.shirt, 0, 1.32, 0, 0.56, 0.62, 0.34);
  castPart(g, 'head', CAST_SKIN, 0, 1.82, 0, 0.40, 0.40, 0.40);
- castPart(g, 'eyes', CAST_EYES, -0.09, 1.86, -0.24, 0.10, 0.08, 0.08);
- castPart(g, 'eyes', CAST_EYES, 0.09, 1.86, -0.24, 0.10, 0.08, 0.08);
+ castPart(g, 'eye-white', CAST_WHITE, -0.09, 1.86, -0.20, 0.14, 0.11, 0.06, false, 'eye-white');
+ castPart(g, 'eye-white', CAST_WHITE, 0.09, 1.86, -0.20, 0.14, 0.11, 0.06, false, 'eye-white');
+ castPart(g, 'eyes', CAST_EYES, -0.09, 1.86, -0.24, 0.10, 0.08, 0.08, true, 'eyes');
+ castPart(g, 'eyes', CAST_EYES, 0.09, 1.86, -0.24, 0.10, 0.08, 0.08, true, 'eyes');
+ castPart(g, 'brow', brow, -0.09, 1.94, -0.24, 0.12, 0.035, 0.04, false, 'brow');
+ castPart(g, 'brow', brow, 0.09, 1.94, -0.24, 0.12, 0.035, 0.04, false, 'brow');
+ castPart(g, 'nose', CAST_SKIN, 0, 1.78, -0.28, 0.08, 0.10, 0.08, false, 'nose');
+ castPart(g, 'mouth', 0x9f1239, 0, 1.68, -0.26, 0.12, 0.035, 0.05, false, 'mouth');
+ castPart(g, 'ear', CAST_SKIN, -0.24, 1.82, 0, 0.08, 0.12, 0.08, false, 'ear');
+ castPart(g, 'ear', CAST_SKIN, 0.24, 1.82, 0, 0.08, 0.12, 0.08, false, 'ear');
  castPart(g, 'arm', CAST_SKIN, -0.42, 1.28, -0.02, 0.18, 0.52, 0.18);
  castPart(g, 'arm', CAST_SKIN, 0.42, 1.28, -0.02, 0.18, 0.52, 0.18);
  castPart(g, 'hand', CAST_SKIN, -0.42, 0.96, -0.06, 0.16, 0.16, 0.16);
  castPart(g, 'hand', CAST_SKIN, 0.42, 0.96, -0.06, 0.16, 0.16, 0.16);
  if (def.style === 'jogger') {
  castPart(g, 'panel', 0x1d4ed8, 0, 1.36, -0.20, 0.28, 0.22, 0.06);
- castPart(g, 'hair', def.hair, 0, 2.06, 0, 0.28, 0.16, 0.28);
- castPart(g, 'hair', def.hair, -0.16, 1.98, -0.08, 0.14, 0.14, 0.14);
- castPart(g, 'hair', def.hair, 0.16, 1.98, -0.08, 0.14, 0.14, 0.14);
- castPart(g, 'hair', def.hair, 0, 1.96, 0.12, 0.16, 0.14, 0.12);
+ castPart(g, 'side', 0x1d4ed8, -0.26, 1.30, 0, 0.08, 0.46, 0.24, false, 'side');
+ castPart(g, 'side', 0x1d4ed8, 0.26, 1.30, 0, 0.08, 0.46, 0.24, false, 'side');
+ castPart(g, 'hair', def.hair, 0, 2.06, 0, 0.28, 0.16, 0.28, false, 'curls');
+ castPart(g, 'hair', def.hair, -0.16, 1.98, -0.08, 0.14, 0.14, 0.14, false, 'curls');
+ castPart(g, 'hair', def.hair, 0.16, 1.98, -0.08, 0.14, 0.14, 0.14, false, 'curls');
+ castPart(g, 'hair', def.hair, 0, 1.96, 0.12, 0.16, 0.14, 0.12, false, 'curls');
+ castPart(g, 'curls', def.hair, -0.18, 1.90, 0.06, 0.12, 0.12, 0.12, false, 'curls');
+ castPart(g, 'curls', def.hair, 0.18, 1.90, 0.06, 0.12, 0.12, 0.12, false, 'curls');
+ castPart(g, 'curls', def.hair, 0, 2.08, -0.08, 0.12, 0.10, 0.12, false, 'curls');
+ castPart(g, 'web', 0x111827, -0.08, 1.42, -0.21, 0.16, 0.025, 0.03, false, 'web');
+ castPart(g, 'web', 0x111827, 0.08, 1.42, -0.21, 0.16, 0.025, 0.03, false, 'web');
+ const webA = castPart(g, 'web', 0x111827, -0.06, 1.32, -0.21, 0.14, 0.025, 0.03, false, 'web');
+ webA.rotation.z = 0.55;
+ const webB = castPart(g, 'web', 0x111827, 0.06, 1.32, -0.21, 0.14, 0.025, 0.03, false, 'web');
+ webB.rotation.z = -0.55;
+ castPart(g, 'spider', 0x111827, 0, 1.34, -0.22, 0.07, 0.09, 0.03, false, 'spider');
+ castPart(g, 'spider', 0x111827, -0.06, 1.38, -0.22, 0.07, 0.02, 0.025, false, 'spider');
+ castPart(g, 'spider', 0x111827, 0.06, 1.38, -0.22, 0.07, 0.02, 0.025, false, 'spider');
+ castPart(g, 'spider', 0x111827, -0.055, 1.30, -0.22, 0.07, 0.02, 0.025, false, 'spider');
+ castPart(g, 'spider', 0x111827, 0.055, 1.30, -0.22, 0.07, 0.02, 0.025, false, 'spider');
  castPart(g, 'shoes', def.shoe, -0.16, 0.08, -0.04, 0.26, 0.12, 0.36);
  castPart(g, 'shoes', def.shoe, 0.16, 0.08, -0.04, 0.26, 0.12, 0.36);
  castPart(g, 'sole', CAST_WHITE, -0.16, 0.02, -0.04, 0.28, 0.06, 0.38);
  castPart(g, 'sole', CAST_WHITE, 0.16, 0.02, -0.04, 0.28, 0.06, 0.38);
- castPart(g, 'lights', CAST_LIGHT, -0.16, 0.08, -0.22, 0.10, 0.08, 0.08, true);
- castPart(g, 'lights', CAST_LIGHT, 0.16, 0.08, -0.22, 0.10, 0.08, 0.08, true);
+ castPart(g, 'lights', CAST_LIGHT, -0.16, 0.08, -0.22, 0.10, 0.08, 0.08, true, 'light-sole');
+ castPart(g, 'lights', CAST_LIGHT, 0.16, 0.08, -0.22, 0.10, 0.08, 0.08, true, 'light-sole');
  } else if (def.style === 'scrub') {
  if (def.hair) {
- castPart(g, 'hair', def.hair, 0, 2.06, 0, 0.30, 0.16, 0.30);
- castPart(g, 'hair', def.hair, -0.16, 1.96, -0.06, 0.14, 0.16, 0.14);
- castPart(g, 'hair', def.hair, 0.16, 1.96, -0.06, 0.14, 0.16, 0.14);
- castPart(g, 'hair', def.hair, -0.10, 2.02, 0.10, 0.12, 0.12, 0.12);
- castPart(g, 'hair', def.hair, 0.10, 2.02, 0.10, 0.12, 0.12, 0.12);
+ castPart(g, 'hair', def.hair, 0, 2.06, 0, 0.30, 0.16, 0.30, false, 'curls');
+ castPart(g, 'hair', def.hair, -0.16, 1.96, -0.06, 0.14, 0.16, 0.14, false, 'curls');
+ castPart(g, 'hair', def.hair, 0.16, 1.96, -0.06, 0.14, 0.16, 0.14, false, 'curls');
+ castPart(g, 'hair', def.hair, -0.10, 2.02, 0.10, 0.12, 0.12, 0.12, false, 'curls');
+ castPart(g, 'hair', def.hair, 0.10, 2.02, 0.10, 0.12, 0.12, 0.12, false, 'curls');
+ castPart(g, 'curls', def.hair, -0.22, 1.74, -0.02, 0.12, 0.20, 0.14, false, 'curls');
+ castPart(g, 'curls', def.hair, 0.22, 1.74, -0.02, 0.12, 0.20, 0.14, false, 'curls');
+ castPart(g, 'curls', def.hair, 0, 2.04, 0.12, 0.14, 0.10, 0.10, false, 'curls');
  }
  if (def.beard) {
- castPart(g, 'beard', 0x9ca3af, 0, 1.68, -0.18, 0.28, 0.10, 0.10);
- castPart(g, 'beard', 0x7c4a2d, 0, 1.58, -0.20, 0.20, 0.14, 0.10);
+ castPart(g, 'shine', 0xffedd5, 0, 1.96, 0.02, 0.14, 0.05, 0.12, true, 'shine');
+ castPart(g, 'beard', 0x9ca3af, 0, 1.68, -0.18, 0.28, 0.10, 0.10, false, 'beard');
+ castPart(g, 'beard', 0x7c4a2d, 0, 1.58, -0.20, 0.20, 0.14, 0.10, false, 'beard');
+ castPart(g, 'beard', 0x9ca3af, -0.14, 1.64, -0.10, 0.10, 0.18, 0.12, false, 'beard');
+ castPart(g, 'beard', 0x7c4a2d, 0.14, 1.62, -0.12, 0.10, 0.18, 0.12, false, 'beard');
+ castPart(g, 'moustache', 0x9ca3af, -0.06, 1.74, -0.24, 0.08, 0.04, 0.05, false, 'moustache');
+ castPart(g, 'moustache', 0x7c4a2d, 0.06, 1.74, -0.24, 0.08, 0.04, 0.05, false, 'moustache');
  }
+ castPart(g, 'v-neck', CAST_SKIN, 0, 1.52, -0.20, 0.12, 0.12, 0.05, false, 'v-neck');
+ castPart(g, 'pocket', 0xf8fafc, 0.12, 1.26, -0.20, 0.11, 0.09, 0.04, false, 'pocket');
  castPart(g, 'shoes', def.shoe, -0.16, 0.08, -0.04, 0.26, 0.12, 0.36);
  castPart(g, 'shoes', def.shoe, 0.16, 0.08, -0.04, 0.26, 0.12, 0.36);
  castPart(g, 'sole', CAST_WHITE, -0.16, 0.02, -0.04, 0.28, 0.06, 0.38);
  castPart(g, 'sole', CAST_WHITE, 0.16, 0.02, -0.04, 0.28, 0.06, 0.38);
  if (def.beard) {
  for (let s = 0; s < 3; s++) {
- const z = -0.16 + s * 0.08;
- castPart(g, 'stripes', CAST_WHITE, -0.16, 0.10, z, 0.18, 0.04, 0.05);
- castPart(g, 'stripes', CAST_WHITE, 0.16, 0.10, z, 0.18, 0.04, 0.05);
+ const y = 0.055 + s * 0.032;
+ castPart(g, 'stripes', CAST_WHITE, -0.30, y, -0.04, 0.035, 0.022, 0.20, false, 'stripes');
+ castPart(g, 'stripes', CAST_WHITE, 0.30, y, -0.04, 0.035, 0.022, 0.20, false, 'stripes');
  }
  } else {
  castPart(g, 'toe', CAST_WHITE, -0.16, 0.08, -0.18, 0.18, 0.08, 0.10);
  castPart(g, 'toe', CAST_WHITE, 0.16, 0.08, -0.18, 0.18, 0.08, 0.10);
+ castPart(g, 'heel', def.shoe, -0.16, 0.07, 0.14, 0.16, 0.08, 0.10, false, 'heel');
+ castPart(g, 'heel', def.shoe, 0.16, 0.07, 0.14, 0.16, 0.08, 0.10, false, 'heel');
+ castPart(g, 'white-panel', CAST_WHITE, -0.16, 0.09, -0.04, 0.16, 0.06, 0.18, false, 'white-panel');
+ castPart(g, 'white-panel', CAST_WHITE, 0.16, 0.09, -0.04, 0.16, 0.06, 0.18, false, 'white-panel');
+ castPart(g, 'high-collar', CAST_WHITE, -0.16, 0.18, -0.02, 0.22, 0.08, 0.26, false, 'high-collar');
+ castPart(g, 'high-collar', CAST_WHITE, 0.16, 0.18, -0.02, 0.22, 0.08, 0.26, false, 'high-collar');
+ castPart(g, 'drawstring', CAST_WHITE, -0.04, 0.88, -0.18, 0.02, 0.12, 0.02, false, 'drawstring');
+ castPart(g, 'drawstring', CAST_WHITE, 0.04, 0.88, -0.18, 0.02, 0.12, 0.02, false, 'drawstring');
  }
  } else {
- castPart(g, 'hat', def.hat, 0, 2.10, 0, 0.36, 0.18, 0.36);
- castPart(g, 'hat', def.hat, 0, 1.98, 0, 0.62, 0.06, 0.62);
+ castPart(g, 'hat', def.hat, 0, 2.05, 0, 0.34, 0.28, 0.34, false, 'crown');
+ castPart(g, 'hat', def.hat, 0, 1.90, 0, 0.62, 0.07, 0.62, false, 'brim');
+ castPart(g, 'band', 0x1a120c, 0, 1.94, 0, 0.38, 0.055, 0.38, false, 'band');
+ castPart(g, 'dent', 0x4a3018, 0, 2.12, -0.15, 0.10, 0.035, 0.06, false, 'dent');
+ castPart(g, 'collar', def.shirt, -0.11, 1.58, -0.16, 0.12, 0.07, 0.08, false, 'collar');
+ castPart(g, 'collar', def.shirt, 0.11, 1.58, -0.16, 0.12, 0.07, 0.08, false, 'collar');
+ castPart(g, 'placket', def.shirt, 0, 1.30, -0.19, 0.06, 0.40, 0.04, false, 'placket');
+ castPart(g, 'button', 0xf8fafc, 0, 1.42, -0.215, 0.03, 0.03, 0.025, true, 'button');
+ castPart(g, 'button', 0xf8fafc, 0, 1.30, -0.215, 0.03, 0.03, 0.025, true, 'button');
+ castPart(g, 'button', 0xf8fafc, 0, 1.18, -0.215, 0.03, 0.03, 0.025, true, 'button');
+ castPart(g, 'belt', 0x3f2e22, 0, 0.94, 0, 0.50, 0.07, 0.32, false, 'belt');
+ castPart(g, 'buckle', 0xf5d78e, 0, 0.94, -0.18, 0.09, 0.07, 0.035, true, 'buckle');
  castPart(g, 'boots', def.shoe, -0.16, 0.12, -0.02, 0.26, 0.24, 0.34);
  castPart(g, 'boots', def.shoe, 0.16, 0.12, -0.02, 0.26, 0.24, 0.34);
+ castPart(g, 'heel', def.shoe, -0.16, 0.06, 0.14, 0.16, 0.08, 0.08, false, 'heel');
+ castPart(g, 'heel', def.shoe, 0.16, 0.06, 0.14, 0.16, 0.08, 0.08, false, 'heel');
+ castPart(g, 'toe', def.shoe, -0.16, 0.07, -0.20, 0.14, 0.07, 0.12, false, 'toe');
+ castPart(g, 'toe', def.shoe, 0.16, 0.07, -0.20, 0.14, 0.07, 0.12, false, 'toe');
  }
  const ryan = castById('ryan');
  const inches = def.feet * 12;
@@ -20506,6 +20672,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const color = (obj.material && obj.material.color) ? obj.material.color.getHex() : 0;
  parts.push({
  role: obj.userData.castRole,
+ part: obj.userData.castPart || obj.userData.castRole,
  color: color,
  actor: !!(obj.geometry && obj.geometry.userData && obj.geometry.userData.actorVox === ACTOR_VOX)
  });
@@ -20535,14 +20702,16 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  if (castPreviewScene) return;
  castPreviewScene = new THREE.Scene();
  castPreviewScene.background = new THREE.Color(0x0f172a);
- castPreviewCam = new THREE.PerspectiveCamera(30, 96 / 128, 0.05, 40);
- castPreviewCam.position.set(0, 1.0, 5.4);
- castPreviewCam.lookAt(0, 0.92, 0);
- castPreviewScene.add(new THREE.AmbientLight(0xffffff, 0.7));
- const dir = new THREE.DirectionalLight(0xffffff, 1.15);
- dir.position.set(1.6, 2.8, 2.4);
+ castPreviewCam = new THREE.PerspectiveCamera(28, CAST_PORTRAIT_W / CAST_PORTRAIT_H, 0.05, 40);
+ const ang = 20 * Math.PI / 180;
+ const dist = 4.55;
+ castPreviewCam.position.set(Math.sin(ang) * dist, 1.22, -Math.cos(ang) * dist);
+ castPreviewCam.lookAt(0, 0.98, 0);
+ castPreviewScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+ const dir = new THREE.DirectionalLight(0xffffff, 1.25);
+ dir.position.set(1.2, 2.4, -3.4);
  castPreviewScene.add(dir);
- castPreviewRT = new THREE.WebGLRenderTarget(96, 128);
+ castPreviewRT = new THREE.WebGLRenderTarget(CAST_PORTRAIT_W, CAST_PORTRAIT_H);
  }
  function paintCastPortrait(canvas, id) {
  if (!canvas) return;
@@ -20569,18 +20738,18 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  castPreviewScene.add(fig);
  renderer.setScissorTest(false);
  renderer.setRenderTarget(castPreviewRT);
- renderer.setViewport(0, 0, 96, 128);
+ renderer.setViewport(0, 0, CAST_PORTRAIT_W, CAST_PORTRAIT_H);
  renderer.render(castPreviewScene, castPreviewCam);
- const buf = new Uint8Array(96 * 128 * 4);
- renderer.readRenderTargetPixels(castPreviewRT, 0, 0, 96, 128, buf);
+ const buf = new Uint8Array(CAST_PORTRAIT_W * CAST_PORTRAIT_H * 4);
+ renderer.readRenderTargetPixels(castPreviewRT, 0, 0, CAST_PORTRAIT_W, CAST_PORTRAIT_H, buf);
  const off = document.createElement('canvas');
- off.width = 96;
- off.height = 128;
+ off.width = CAST_PORTRAIT_W;
+ off.height = CAST_PORTRAIT_H;
  const octx = off.getContext('2d');
- const img = octx.createImageData(96, 128);
- for (let y = 0; y < 128; y++) {
- const srcRow = (127 - y) * 96 * 4;
- img.data.set(buf.subarray(srcRow, srcRow + 96 * 4), y * 96 * 4);
+ const img = octx.createImageData(CAST_PORTRAIT_W, CAST_PORTRAIT_H);
+ for (let y = 0; y < CAST_PORTRAIT_H; y++) {
+ const srcRow = (CAST_PORTRAIT_H - 1 - y) * CAST_PORTRAIT_W * 4;
+ img.data.set(buf.subarray(srcRow, srcRow + CAST_PORTRAIT_W * 4), y * CAST_PORTRAIT_W * 4);
  }
  octx.putImageData(img, 0, 0);
  castPortraitCache[id] = off;
@@ -20601,6 +20770,44 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  }
  }
  }
+ const CAST_DUP_PALETTE = [0x38bdf8, 0x22c55e, 0xf59e0b, 0xec4899];
+ function castDupTint(index) {
+ const i = index | 0;
+ const id = castPicks[i];
+ if (!id) return 0;
+ for (let p = 0; p < i; p++) {
+ if (castPicks[p] !== id) continue;
+ const def = castById(id);
+ const base = def ? def.shirt : 0;
+ let tint = CAST_DUP_PALETTE[i] || CAST_DUP_PALETTE[0];
+ if (tint === base) tint = CAST_DUP_PALETTE[(i + 1) % CAST_DUP_PALETTE.length];
+ return tint;
+ }
+ return 0;
+ }
+ function castHexCss(hex) {
+ let s = (hex >>> 0).toString(16);
+ while (s.length < 6) s = '0' + s;
+ return '#' + s;
+ }
+ function castClothingHex(index) {
+ const tint = castDupTint(index);
+ if (tint) return castHexCss(tint);
+ const def = castById(castPicks[index | 0]);
+ return castHexCss(def ? def.shirt : 0x38bdf8);
+ }
+ function applyCastClothingTint(group, tint, style) {
+ group.traverse(obj => {
+ if (!obj.isMesh || !obj.userData) return;
+ const role = obj.userData.castRole;
+ let paint = role === 'shirt';
+ if (style === 'jogger' && (role === 'pants' || role === 'panel')) paint = true;
+ if (style === 'scrub' && role === 'pants') paint = true;
+ if (!paint || !obj.material || !obj.material.color) return;
+ obj.material.color.setHex(tint);
+ obj.userData.castColor = tint;
+ });
+ }
  function paintCastSelection() {
  const cards = document.querySelectorAll('#cast-rows .cast-card');
  for (let i = 0; i < cards.length; i++) {
@@ -20609,6 +20816,14 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const on = castPicks[p] === card.dataset.cast;
  card.classList.toggle('selected', on);
  card.setAttribute('aria-pressed', on ? 'true' : 'false');
+ if (on) {
+ const hex = castClothingHex(p);
+ card.style.borderColor = hex;
+ card.style.boxShadow = '0 0 0 2px ' + hex;
+ } else {
+ card.style.borderColor = '';
+ card.style.boxShadow = '';
+ }
  }
  const rows = document.querySelectorAll('#cast-rows .cast-row');
  for (let i = 0; i < rows.length; i++) {
@@ -20616,7 +20831,20 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  row.classList.toggle('ready', !!castReady[row.dataset.player | 0]);
  }
  }
+ function syncPlayerCountButtons() {
+ const n = Math.max(1, Math.min(4, (typeof numPlayers === 'number' ? numPlayers : 1) || 1));
+ const cast = document.getElementById('cast-screen');
+ if (cast) cast.classList.toggle('cast-tight', n >= 3);
+ const buttons = document.querySelectorAll('.p-count-btn');
+ for (let i = 0; i < buttons.length; i++) {
+ const b = buttons[i];
+ const on = parseInt(b.dataset.players, 10) === n;
+ b.classList.toggle('active', on);
+ if (b.closest && b.closest('#cast-screen')) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+ }
+ }
  function buildCastRows() {
+ syncPlayerCountButtons();
  const host = document.getElementById('cast-rows');
  if (!host) return;
  host.innerHTML = '';
@@ -20640,8 +20868,8 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  btn.setAttribute('aria-label', 'P' + (p + 1) + ' ' + def.name + ' ' + def.bonus);
  const canvas = document.createElement('canvas');
  canvas.className = 'cast-portrait';
- canvas.width = 96;
- canvas.height = 128;
+ canvas.width = CAST_PORTRAIT_W;
+ canvas.height = CAST_PORTRAIT_H;
  const name = document.createElement('div');
  name.className = 'cast-name';
  name.textContent = def.name;
@@ -20684,9 +20912,15 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  }
  function openCastScreen() {
  if (!castCommitted) restorePartyLook();
+ const nPlayers = Math.max(1, Math.min(4, numPlayers || 1));
+ document.querySelectorAll('.p-count-btn').forEach(b => {
+ b.classList.toggle('active', parseInt(b.dataset.players, 10) === nPlayers);
+ });
  buildCastRows();
  const start = document.getElementById('start-screen');
  if (start) start.style.display = 'none';
+ const mode = document.getElementById('mode-screen');
+ if (mode) mode.style.display = 'none';
  const opt = document.getElementById('options-screen');
  if (opt) opt.style.display = 'none';
  const go = document.getElementById('gameover-screen');
@@ -20706,9 +20940,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  function closeCastScreen() {
  const el = document.getElementById('cast-screen');
  if (el) el.style.display = 'none';
- const start = document.getElementById('start-screen');
- if (start) start.style.display = 'flex';
- clearMenuFocusChrome();
+ showModeScreen();
  }
  function cycleCast(playerIndex, dir) {
  const i = playerIndex | 0;
@@ -20722,13 +20954,33 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  castReady[i] = false;
  paintCastSelection();
  }
+ function commitCastToMenu() {
+ const n = Math.max(1, Math.min(4, numPlayers || 1));
+ for (let i = 0; i < n; i++) castReady[i] = true;
+ castCommitted = true;
+ const castEl = document.getElementById('cast-screen');
+ if (castEl) castEl.style.display = 'none';
+ const mode = document.getElementById('mode-screen');
+ if (mode) mode.style.display = 'none';
+ const start = document.getElementById('start-screen');
+ if (start) start.style.display = 'flex';
+ const play = document.getElementById('play-btn');
+ if (play && !playerPaused) play.textContent = 'Defend the Castle';
+ dressParty();
+ clearMenuFocusChrome();
+ if (play) {
+ menuPadFocusEl = play;
+ menuPadFocusIdx = 0;
+ paintMenuFocus(play);
+ }
+ }
  function confirmCastPlayer(playerIndex) {
  const i = playerIndex | 0;
  if (i < 0 || i >= numPlayers) return;
  castReady[i] = true;
  paintCastSelection();
  for (let p = 0; p < numPlayers; p++) if (!castReady[p]) return;
- beginDefenseRun(false);
+ commitCastToMenu();
  }
  function castKeyDir(code) {
  if (code === 'ArrowLeft' || code === 'KeyA') return { player: 0, dir: -1 };
@@ -20770,7 +21022,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  }
  return true;
  }
- function dressDefenderAvatar(avatar, id) {
+ function dressDefenderAvatar(avatar, id, playerIndex) {
  if (!avatar) return;
  const holder = avatar.userData.weaponHolder;
  const kids = avatar.children.slice();
@@ -20780,9 +21032,13 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  disposeObject3D(kids[i]);
  }
  const body = buildCastFigure(id);
+ const tint = castDupTint(playerIndex | 0);
+ const tintDef = castById(id);
+ if (tint && tintDef) applyCastClothingTint(body, tint, tintDef.style);
  body.name = 'cast-body';
  avatar.add(body);
  avatar.userData.castId = id;
+ avatar.userData.castTint = tint || 0;
  let hand = null;
  body.traverse(obj => {
  if (hand || !obj.userData || obj.userData.castRole !== 'hand') return;
@@ -20840,14 +21096,14 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  function dressParty() {
  if (!castCommitted) return;
  if (typeof p1Avatar !== 'undefined' && p1Avatar) {
- dressDefenderAvatar(p1Avatar, castOf(0).id);
+ dressDefenderAvatar(p1Avatar, castOf(0).id, 0);
  const w = curWep();
  if (w) syncAvatarHeldWeapon(p1Avatar, w.def, w.magMod, w.attachments);
  }
  for (let i = 0; i < extraPlayers.length; i++) {
  const ep = extraPlayers[i];
  if (!ep || !ep.avatar) continue;
- dressDefenderAvatar(ep.avatar, castOf(ep.index).id);
+ dressDefenderAvatar(ep.avatar, castOf(ep.index).id, ep.index);
  const def = WEAPON_DEFS[ep.weaponIdx] || WEAPON_DEFS[0];
  const w = state.weapons[ep.weaponIdx];
  syncAvatarHeldWeapon(ep.avatar, def, w && w.magMod, w && w.attachments);
@@ -20913,6 +21169,8 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  refreshSaveMenuUI();
  const castEl = document.getElementById('cast-screen');
  if (castEl) castEl.style.display = 'none';
+ const modeEl = document.getElementById('mode-screen');
+ if (modeEl) modeEl.style.display = 'none';
  const startEl = document.getElementById('start-screen');
  if (startEl) startEl.style.display = 'none';
  const optEl = document.getElementById('options-screen');
@@ -20983,7 +21241,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  const castBackBtn = document.getElementById('cast-back-btn');
  if (castBackBtn) castBackBtn.addEventListener('click', () => closeCastScreen());
  const castStartBtn = document.getElementById('cast-start-btn');
- if (castStartBtn) castStartBtn.addEventListener('click', () => beginDefenseRun(false));
+ if (castStartBtn) castStartBtn.addEventListener('click', () => commitCastToMenu());
 
  function createDefenderAvatar(colorHex) {
  const g = new THREE.Group();
@@ -21099,7 +21357,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  for (let i = 1; i < numPlayers; i++) {
  const cam = new THREE.PerspectiveCamera(settings.fov, 1, 0.1, 240);
  const avatar = createDefenderAvatar(PLAYER_COLORS[i]);
- if (castCommitted) dressDefenderAvatar(avatar, castOf(i).id);
+ if (castCommitted) dressDefenderAvatar(avatar, castOf(i).id, i);
  avatar.position.copy(spawns[i - 1]);
  avatar.position.y -= 1.72;
  scene.add(avatar);
@@ -21198,6 +21456,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  document.getElementById('weapon-panel').style.display = (numPlayers === 1) ? 'block' : 'none';
  refreshScopeChrome();
  syncStationProps();
+ syncPlayerCountButtons();
  }
 
  // Exact split-screen layout:
@@ -21795,7 +22054,63 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  updateSplitHUD();
  }
 
+ // Fixed scenic camera for the mode screen. The gameplay camera is never written.
+ let modeOverviewCam = null;
+ let lastRenderKind = 'play';
+ let modeGunSaved = null;
+ function modeScreenOpen() {
+ const el = document.getElementById('mode-screen');
+ return !!(el && window.getComputedStyle(el).display !== 'none');
+ }
+ function ensureModeOverviewCam() {
+ if (modeOverviewCam) return modeOverviewCam;
+ modeOverviewCam = new THREE.PerspectiveCamera(58, 1, 0.5, 240);
+ modeOverviewCam.position.set(34, 26, -16);
+ modeOverviewCam.lookAt(0, 7, 4);
+ modeOverviewCam.updateMatrixWorld(true);
+ return modeOverviewCam;
+ }
+ function hideModeGuns() {
+ if (modeGunSaved) return;
+ const saved = [];
+ if (weaponGroup) {
+ saved.push([weaponGroup, weaponGroup.visible]);
+ weaponGroup.visible = false;
+ }
+ for (let i = 0; i < extraPlayers.length; i++) {
+ const g = extraPlayers[i].fpGunGroup;
+ if (!g) continue;
+ saved.push([g, g.visible]);
+ g.visible = false;
+ }
+ modeGunSaved = saved;
+ }
+ function showModeGuns() {
+ if (!modeGunSaved) return;
+ const saved = modeGunSaved;
+ modeGunSaved = null;
+ for (let i = 0; i < saved.length; i++) saved[i][0].visible = saved[i][1];
+ }
+ function renderModeOverview() {
+ const cam = ensureModeOverviewCam();
+ const W = window.innerWidth, H = window.innerHeight;
+ hideModeGuns();
+ renderer.setScissorTest(false);
+ renderer.setViewport(0, 0, W, H);
+ cam.aspect = W / Math.max(1, H);
+ cam.updateProjectionMatrix();
+ renderer.render(scene, cam);
+ lastRenderKind = 'overview';
+ }
  function renderSplitScreens() {
+ if (modeScreenOpen()) {
+ syncCastleWear();
+ scene.updateMatrixWorld();
+ renderModeOverview();
+ return;
+ }
+ showModeGuns();
+ lastRenderKind = 'play';
  syncCastleWear();
  refreshScopeChrome();
  scene.updateMatrixWorld();
@@ -21854,12 +22169,21 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
 
  document.querySelectorAll('.p-count-btn').forEach(btn => {
  btn.addEventListener('click', () => {
- document.querySelectorAll('.p-count-btn').forEach(b => b.classList.remove('active'));
- btn.classList.add('active');
  const next = parseInt(btn.dataset.players, 10);
+ document.querySelectorAll('.p-count-btn').forEach(b => {
+ b.classList.toggle('active', parseInt(b.dataset.players, 10) === next);
+ });
  const prev = numPlayers;
  setupPlayers(next);
- if (hasStartedRun && next !== prev) freshRestartFromMenu();
+ if (hasStartedRun && next !== prev) {
+ freshRestartFromMenu();
+ if (castScreenOpen()) buildCastRows();
+ } else if (next !== prev && castCommitted && !playerPaused) {
+ castCommitted = false;
+ for (let i = 0; i < 4; i++) castReady[i] = false;
+ openCastScreen();
+ } else if (castScreenOpen()) buildCastRows();
+ syncPlayerCountButtons();
  });
  });
 
@@ -21890,7 +22214,15 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  document.getElementById('play-btn').addEventListener('click', () => {
  const resuming = !!playerPaused;
  if (resuming) beginDefenseRun(true);
- else openCastScreen();
+ else if (!castCommitted) openCastScreen();
+ else beginDefenseRun(false);
+ });
+ const openModeBtn = document.getElementById('open-mode-btn');
+ if (openModeBtn) openModeBtn.addEventListener('click', () => openCastScreen());
+ const storyModeBtn = document.getElementById('story-mode-btn');
+ if (storyModeBtn) storyModeBtn.addEventListener('focus', () => {
+ const back = document.getElementById('open-mode-btn');
+ if (back) back.focus();
  });
 
  document.getElementById('restart-btn').addEventListener('click', () => {
@@ -22026,6 +22358,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  get camera() { return camera; },
  get numPlayers() { return numPlayers; },
  setupPlayers,
+ playerCount() { return numPlayers; },
  castRoster() {
  return CAST_ROSTER.map(def => ({
  id: def.id, name: def.name, bonus: def.bonus, feet: def.feet, lb: def.lb,
@@ -22134,6 +22467,59 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  debugFastStep = false;
  },
  present() { renderSplitScreens(); },
+ modeView() {
+ const q = camera.quaternion;
+ const hud = document.getElementById('hud');
+ const ov = modeOverviewCam;
+ return {
+ open: modeScreenOpen(),
+ kind: lastRenderKind,
+ play: {
+ x: camera.position.x, y: camera.position.y, z: camera.position.z,
+ qx: q.x, qy: q.y, qz: q.z, qw: q.w,
+ fov: camera.fov, aspect: camera.aspect
+ },
+ overview: ov ? { x: ov.position.x, y: ov.position.y, z: ov.position.z, fov: ov.fov } : null,
+ gun: !!(weaponGroup && weaponGroup.visible),
+ hud: hud ? (hud.style.display || window.getComputedStyle(hud).display) : 'missing',
+ bell: { x: bellPivot.position.x, y: bellPivot.position.y, z: bellPivot.position.z },
+ players: numPlayers
+ };
+ },
+ modeSample() {
+ const before = window.__bastionDebug.modeView();
+ renderSplitScreens();
+ const gl = renderer.getContext();
+ const W = renderer.domElement.width || gl.drawingBufferWidth;
+ const H = renderer.domElement.height || gl.drawingBufferHeight;
+ const pix = new Uint8Array(4);
+ let sky = 0, blue = 0, green = 0, dark = 0, n = 0;
+ let minL = 255, maxL = 0;
+ const sx = Math.max(1, Math.floor(W / 20));
+ const sy = Math.max(1, Math.floor(H / 12));
+ for (let y = 1; y < H; y += sy) {
+ for (let x = 1; x < W; x += sx) {
+ gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pix);
+ n++;
+ const r = pix[0], g = pix[1], b = pix[2];
+ const lum = (r + g + b) / 3;
+ if (lum < minL) minL = lum;
+ if (lum > maxL) maxL = lum;
+ const maxc = r > g ? (r > b ? r : b) : (g > b ? g : b);
+ if (maxc < 48) dark++;
+ else if (r > 120 && g > 160 && b > 180) sky++;
+ else if (g > 70 && g > r + 12 && g >= b) green++;
+ else if (b > 80 && b > r + 12) blue++;
+ }
+ }
+ const after = window.__bastionDebug.modeView();
+ const p0 = before.play, p1 = after.play;
+ const same = Math.abs(p0.x - p1.x) < 1e-4 && Math.abs(p0.y - p1.y) < 1e-4 && Math.abs(p0.z - p1.z) < 1e-4
+ && Math.abs(p0.qx - p1.qx) < 1e-4 && Math.abs(p0.qy - p1.qy) < 1e-4
+ && Math.abs(p0.qz - p1.qz) < 1e-4 && Math.abs(p0.qw - p1.qw) < 1e-4
+ && Math.abs(p0.fov - p1.fov) < 1e-4 && Math.abs(p0.aspect - p1.aspect) < 1e-4;
+ return { before: before, after: after, same: same, sky: sky, blue: blue, green: green, dark: dark, n: n, w: W, h: H, minL: minL, maxL: maxL };
+ },
  isOutOfBounds(x, z) { return isOutOfBoundsXZ(x, z); },
  buffs(index) {
  if (index <= 0) return Object.assign({}, state.buffs);
@@ -23389,6 +23775,7 @@ let menuPadCooldown = 0, menuPadFocusIdx = 0, menuPadFocusEl = null, menuPadOver
  isPaused() { return !!playerPaused; },
  bossWarm() { return { ready: !!bossWarmReady, types: bossWarmTypes.slice() }; },
  togglePause(index) { return togglePause(index); },
+ controllerPause(index) { return toggleControllerPause(index | 0); },
  pauseBinds() { return [0, 1, 2, 3].map(function (i) { return pauseCodeFor(i); }); },
  keybindsFor(index) {
  const i = index | 0;
